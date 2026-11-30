@@ -477,6 +477,43 @@
     .hero .wrap{padding-top:72px;padding-bottom:72px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+  /* ===== Header dropdown navigation ===== */
+  #menu{align-items:center}
+  #menu > li{position:relative}
+  .dd-btn{font:inherit;font-size:14px;color:var(--ink);background:none;border:none;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--orange)}
+  .dd-chev{transition:transform .2s}
+  .dd-btn[aria-expanded="true"] .dd-chev{transform:rotate(180deg)}
+  nav #menu .dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:-14px;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px rgba(11,27,51,.14);padding:8px;list-style:none;flex-direction:column;gap:0;z-index:60}
+  nav #menu .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+  nav #menu .dd.open > .dd-menu{display:flex}
+  @media (hover:hover) and (min-width:901px){nav #menu .dd:hover > .dd-menu{display:flex}}
+  nav #menu .dd-menu a{display:block;padding:9px 12px;border-radius:6px;border-bottom:none;font-size:14px;white-space:nowrap}
+  nav #menu .dd-menu a:hover,nav #menu .dd-menu a:focus-visible{background:var(--mist);color:var(--orange)}
+  nav #menu .dd-menu, nav #menu .dd-menu li{text-align:left}
+  .dd-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px 4px}
+  @media (min-width:901px) and (max-width:1180px){#menu{gap:14px} nav a,.dd-btn{font-size:13px} .nav-cta{padding:7px 12px!important}}
+  @media (max-width:900px){
+    #menu{max-height:calc(100vh - 68px);overflow-y:auto}
+    #menu > li{width:100%}
+    .dd-btn{width:100%;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--line);color:var(--orange)}
+    nav #menu .dd-menu{position:static;box-shadow:none;border:none;padding:4px 0 8px 12px;min-width:0;border-radius:0}
+    nav #menu .dd-menu::before{display:none}
+    nav #menu .dd-menu a{padding:10px 0;white-space:normal}
+  }
+
+  /* ===== Paragraph justification (left to right, all pages) ===== */
+  main p:not(#_j),
+  main .vert li span:not(#_j), main .who span:not(#_j), main .ip-list span:not(#_j),
+  main .hl li:not(#_j), main .cn-panel li:not(#_j), main .consult-aside li:not(#_j), main .ticks li:not(#_j) {
+    text-align:justify!important; text-align-last:left!important;
+    text-justify:inter-word; hyphens:none; -webkit-hyphens:none;
+  }
+  main p.no-pay:not(#_j), main p.price-note:not(#_j), main p.range-note:not(#_j), main p.watch-status:not(#_j), main p.form-msg:not(#_j), main .form-foot small:not(#_j) {
+    text-align:center!important; text-align-last:center!important;
+  }
 </style>
 </head>
 <body>
@@ -494,13 +531,37 @@
     <nav aria-label="Main">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul id="menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#verticals">What We Do</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#ip">IP</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-        <li><a href="#insights">Insights</a></li>
+        <li class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-company">Company <svg class="dd-chev" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="dd-menu" id="dd-company">
+            <li><a href="#about">About</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#ip">Intellectual Property</a></li>
+            <li><a href="#insights">Insights</a></li>
+          </ul>
+        </li>
+        <li class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-what">What We Do <svg class="dd-chev" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="dd-menu" id="dd-what">
+            <li><a href="#verticals">Technologies &amp; Consulting</a></li>
+            <li><a href="#futureyou">FutureYou</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="digital-banking.html">Digital Banking · Biptap Partner</a></li>
+          </ul>
+        </li>
+        <li class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-sites">Our Sites <svg class="dd-chev" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="dd-menu" id="dd-sites">
+            <li class="dd-label">Portfolio</li>
+            <li><a href="https://skilligenhdi.com" target="_blank" rel="noopener">Skilligen™ HDI ↗</a></li>
+            <li><a href="https://futureyou.global" target="_blank" rel="noopener">FutureYou ↗</a></li>
+            <li class="dd-label">Leadership</li>
+            <li><a href="https://khanthecoach.com" target="_blank" rel="noopener">Dr. Amanulla Khan ↗</a></li>
+            <li><a href="https://riishikalawatia.com" target="_blank" rel="noopener">Riishi Kalawatia ↗</a></li>
+          </ul>
+        </li>
         <li><a href="digital-banking.html">Digital Banking</a></li>
+        <li><a href="consultants.html">Join as a Consultant</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -893,6 +954,19 @@
     if('IntersectionObserver' in window){var links={};document.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
       var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&links[en.target.id]){Object.values(links).forEach(function(l){l.classList.remove('active')});links[en.target.id].classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
       document.querySelectorAll('main section[id]').forEach(function(sec){io.observe(sec)})}
+  })();
+</script>
+<script>
+  (function(){
+    var dds=[].slice.call(document.querySelectorAll('#menu .dd'));
+    function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false')}})}
+    dds.forEach(function(d){
+      var b=d.querySelector('.dd-btn');
+      b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+      d.querySelectorAll('.dd-menu a').forEach(function(a){a.addEventListener('click',function(){closeAll();var m=document.getElementById('menu'),mb=document.querySelector('.menu-btn');if(m&&m.classList.contains('open')){m.classList.remove('open');mb&&mb.setAttribute('aria-expanded','false')}})});
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#menu .dd'))closeAll()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){var open=document.querySelector('#menu .dd.open');closeAll();if(open)open.querySelector('.dd-btn').focus()}});
   })();
 </script>
 </body>
