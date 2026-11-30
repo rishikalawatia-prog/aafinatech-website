@@ -461,6 +461,38 @@
   .enq-form.is-individual .biz{display:none}
   .form-foot button[disabled]{opacity:.7;cursor:progress}
   .form-msg a{color:var(--navy);font-weight:600}
+  /* ===== Watch-first step ===== */
+  .start-anchor{position:relative;top:-90px}
+  .journey{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:30px auto 0}
+  .journey li{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#9DB4D6;padding-bottom:10px;border-bottom:3px solid rgba(255,255,255,.15)}
+  .journey span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.1);color:#C9D5E8}
+  .journey li.j-on{color:#fff;font-weight:600;border-color:var(--orange)}
+  .journey li.j-on span{background:var(--orange);color:#fff}
+  .journey li.j-done{color:#fff;border-color:#fff}
+  .journey li.j-done span{background:#fff;color:var(--navy)}
+  .watch{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center;margin-top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px}
+  .watch-frame{border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .watch-frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+  .watch-label{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:600}
+  .watch-side h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;color:#fff;margin-top:6px}
+  .watch-side p{color:#C9D5E8;margin-top:10px;text-align:left!important;text-align-last:left!important}
+  .watch-progress{height:6px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:18px;overflow:hidden}
+  .watch-progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+  .watch-status{font-size:13.5px;margin-top:8px!important}
+  .watch-skip{margin-top:14px;background:none;border:none;color:#fff;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;min-height:44px}
+  .watch-skip:hover{color:var(--orange)}
+  .no-pay{text-align:center!important;text-align-last:center!important;color:#C9D5E8;font-size:14px;margin-top:18px}
+  .no-pay::before{content:"✓ ";color:var(--orange);font-weight:700}
+  #formArea{position:relative;transition:opacity .3s}
+  #formArea.locked .enq-form{opacity:.45;pointer-events:none;filter:grayscale(.3)}
+  #formArea .lock-note{display:none}
+  #formArea.locked .lock-note{display:flex;position:absolute;right:0;top:0;width:calc(60% - 24px);height:120px;align-items:center;justify-content:center;z-index:2}
+  .lock-note span{background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  @media (max-width:900px){
+    .watch{grid-template-columns:1fr;padding:14px;gap:18px}
+    .journey li{font-size:12.5px;flex-direction:column;gap:4px;text-align:center}
+    #formArea.locked .lock-note{width:100%;top:auto;bottom:auto;height:100px}
+  }
   .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
   .cap{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 24px;text-align:center}
   .cap .ico{width:48px;height:48px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;margin:0 auto 14px}
@@ -671,7 +703,30 @@
   <div class="wrap">
     <div class="kicker" style="color:#9DB4D6">Book a Consultation</div>
     <h2>Talk to Aafina about your digital bank.</h2>
-    <div class="consult-grid">
+    <div id="start" class="start-anchor"></div>
+    <ol class="journey" aria-label="How to apply">
+      <li class="j-on" id="j1"><span>1</span>Watch · 46 sec</li>
+      <li id="j2"><span>2</span>Your details</li>
+      <li id="j3"><span>3</span>Continue to Biptap</li>
+    </ol>
+    <div class="watch">
+      <div class="watch-frame">
+        <video id="introVideo" controls playsinline preload="metadata" poster="media/biptap-intro-poster.jpg" aria-label="Biptap introduction video, 46 seconds">
+          <source src="media/biptap-intro.mp4" type="video/mp4">
+          Your browser can’t play this video.
+        </video>
+      </div>
+      <div class="watch-side">
+        <div class="watch-label">Step 1</div>
+        <h3>Watch this short introduction first</h3>
+        <p>See what Biptap offers in 46 seconds. The form below unlocks when the video finishes.</p>
+        <div class="watch-progress" aria-hidden="true"><i id="watchBar"></i></div>
+        <p class="watch-status" id="watchStatus" role="status" aria-live="polite">Not watched yet</p>
+        <button type="button" class="watch-skip" id="watchSkip">Already watched it? Continue to the form →</button>
+      </div>
+    </div>
+    <p class="no-pay">Aafina does not collect any payments. All applications and payments are made directly with Biptap.</p>
+    <div class="consult-grid" id="formArea">
       <div class="consult-aside">
         <p>Share a few details. Aafina is notified straight away, and you then continue to Biptap to start your application through Aafina, a Biptap Partner.</p>
         <ul>
@@ -680,6 +735,7 @@
           <li>Guided onboarding with Biptap</li>
         </ul>
       </div>
+      <div class="lock-note" aria-hidden="true"><span>▶ Watch the 46-second video to unlock</span></div>
       <form class="enq-form" id="enqForm" action="enquiry.php" method="post" novalidate>
         <fieldset class="fld full"><legend>I am enquiring as</legend>
           <div class="seg">
@@ -708,7 +764,7 @@
           <select id="f-opt" name="option"><option>Not sure yet</option><option>API</option><option>Branded template</option><option>Custom build</option></select></div>
         <div class="fld full"><label for="f-msg">Anything else we should know? <span class="opt-l">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <input type="hidden" name="started" id="f-started"><input type="hidden" name="interests" id="f-interests"><input type="hidden" name="page" id="f-page">
+        <input type="hidden" name="started" id="f-started"><input type="hidden" name="video" id="f-video" value="Not watched"><input type="hidden" name="interests" id="f-interests"><input type="hidden" name="page" id="f-page">
         <label class="consent full"><input type="checkbox" name="consent" value="yes" id="f-consent" required> I agree that Aafina Technologies may contact me about this enquiry.</label>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
         <div class="form-foot">
@@ -735,7 +791,7 @@
 
 <div class="disclaimer" role="note">
   <div class="wrap">
-    <p><b>Important:</b> Biptap is a product of XSWIPE GLOBAL L.L.C-FZ, Dubai, UAE. Aafina Technologies and Consulting Services Private Limited is a Biptap Partner, engaged as an independent contractor for business development. Aafina is not a bank, is not an agent of XSWIPE GLOBAL and cannot make commitments on its behalf. Banking, card and account services are provided by Biptap and its licensed banking partners, subject to eligibility, KYC and local regulations. Services may not be available in all countries. *Offshore accounts are offered only to eligible international clients and businesses. Card and app images are Biptap’s and shown for illustration.</p>
+    <p><b>Important:</b> Biptap is a product of XSWIPE GLOBAL L.L.C-FZ, Dubai, UAE. Aafina Technologies and Consulting Services Private Limited is a Biptap Partner, engaged as an independent contractor for business development. Aafina is not a bank, is not an agent of XSWIPE GLOBAL and cannot make commitments on its behalf. Banking, card and account services are provided by Biptap and its licensed banking partners, subject to eligibility, KYC and local regulations. Services may not be available in all countries. Aafina does not collect any payments; all applications and payments are made directly with Biptap. *Offshore accounts are offered only to eligible international clients and businesses. Card and app images are Biptap’s and shown for illustration.</p>
   </div>
 </div>
 
@@ -847,6 +903,48 @@
           say('We couldn’t send your details automatically. Please <a href="'+mail+'">email them to Aafina</a>, then <a href="'+REFERRAL+'" target="_blank" rel="noopener">continue to Biptap</a>.');
         });
     });
+  })();
+</script>
+<script>
+  (function(){
+    var v=document.getElementById('introVideo'), area=document.getElementById('formArea'), bar=document.getElementById('watchBar'),
+        st=document.getElementById('watchStatus'), skip=document.getElementById('watchSkip'), hid=document.getElementById('f-video'),
+        j1=document.getElementById('j1'), j2=document.getElementById('j2'), form=document.getElementById('enqForm');
+    var KEY='aafina_biptap_video', best=0, unlocked=false, skipped=false, seen={};
+    function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+    function label(){var p=Math.round(best*100);
+      if(p>=90)return 'Yes ('+(p>=99?100:p)+'%)'; if(p>0)return 'Partly ('+p+'%)'+(skipped?', skipped':''); return skipped?'No (skipped)':'No'}
+    function setLocked(on){
+      area.classList.toggle('locked',on);
+      form.querySelectorAll('input,select,textarea,button').forEach(function(el){ if(on){ if(!el.hasAttribute('data-was-dis')) el.setAttribute('data-was-dis', el.disabled?'1':'0'); el.disabled=true } else if(el.hasAttribute('data-was-dis')){ el.disabled = el.getAttribute('data-was-dis')==='1'; el.removeAttribute('data-was-dis') } });
+      if(on) form.setAttribute('aria-disabled','true'); else form.removeAttribute('aria-disabled');
+    }
+    function unlock(why){
+      if(unlocked)return; unlocked=true; setLocked(false);
+      j1.className='j-done'; j2.className='j-on';
+      st.textContent = why==='watched' ? 'Watched ✓ The form is unlocked.' : (why==='return' ? 'Welcome back. The form is unlocked.' : 'Form unlocked.');
+      skip.hidden=true; store(KEY+'_unlocked','1'); hid.value=label();
+    }
+    v.addEventListener('timeupdate',function(){
+      if(!v.duration)return;
+      var sec=Math.floor(v.currentTime); seen[sec]=1;
+      var watched=Object.keys(seen).length/Math.floor(v.duration);
+      if(watched>best){best=Math.min(1,watched)}
+      bar.style.width=Math.round(best*100)+'%';
+      if(!unlocked) st.textContent='Watched '+Math.round(best*100)+'%';
+      hid.value=label(); store(KEY+'_best',String(best));
+      if(best>=0.9) unlock('watched');
+    });
+    v.addEventListener('ended',function(){best=Math.max(best,0.9);hid.value=label();unlock('watched');setTimeout(function(){v.load()},400)});
+    skip.addEventListener('click',function(){skipped=true; hid.value=label(); unlock('skip'); document.getElementById('f-name').focus()});
+    var prev=parseFloat(read(KEY+'_best')||'0'); if(prev>best){best=prev; bar.style.width=Math.round(best*100)+'%'}
+    hid.value=label();
+    if(read(KEY+'_unlocked')==='1'){ unlock('return') } else { setLocked(true) }
+    // Share link: #start scrolls to the video
+    if(location.hash==='#start'){ setTimeout(function(){document.getElementById('start').scrollIntoView({block:'start'})},50) }
+    // Header/hero "Book a consultation" buttons go to the watch step
+    document.querySelectorAll('a[href="#consult"]').forEach(function(a){a.setAttribute('href','#start')});
   })();
 </script>
 </body>

@@ -65,6 +65,7 @@ $data = [
     'Interested in'  => one_line(field('interests', 300)),
     'Launch option'  => one_line(field('option', 60)),
     'Message'        => field('message', 3000),
+    'Video watched'  => one_line(field('video', 40)),
 ];
 
 if ($data['Enquiring as'] === 'Individual') {      // business-only fields don't apply
