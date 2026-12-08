@@ -620,6 +620,20 @@
   @media (max-width:1000px){.as-plan{grid-template-columns:1fr 1fr}.as-acro.row{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:900px){.as-out{grid-template-columns:1fr}}
   @media (max-width:520px){.as-plan{grid-template-columns:1fr}.as-acro.row{grid-template-columns:1fr 1fr}.as-path div{grid-template-columns:40px 1fr}.as-path em{grid-column:2;grid-row:auto;justify-self:start;margin-top:6px}}
+  .as-phil{background:#fff}
+  .phil-q{max-width:46em;margin:32px auto 0;font-family:var(--serif);font-size:clamp(20px,2.3vw,26px);line-height:1.45;color:var(--navy);text-align:center;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:26px 10px}
+  .phil-q cite{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+  .phil-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+  .phil-grid div{border:1px solid var(--line);border-radius:10px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .phil-grid i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:600;font-size:13px}
+  .phil-grid b{color:var(--navy);font-size:15.5px;margin-top:10px}
+  .phil-grid span{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .phil-grid em{font-style:normal;font-size:12.5px;color:var(--blue);font-weight:600;margin-top:auto;padding-top:12px;line-height:1.4}
+  .phil-doc{max-width:44em;margin:28px auto 0;text-align:center!important;text-align-last:center!important;background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px;font-size:17px;font-weight:600}
+  main p.phil-doc:not(#_j){text-align:center!important;text-align-last:center!important}
+  .phil-doc span{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);font-weight:600;margin-bottom:6px}
+  @media (max-width:1000px){.phil-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.phil-grid{grid-template-columns:1fr}}
   /* Scorecard */
   .as-score .intro{max-width:44em}
   .sc-form{max-width:900px;margin:36px auto 0}
@@ -978,6 +992,22 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="philosophy" class="as-phil">
+  <div class="wrap">
+    <p class="kicker">Our business philosophy</p>
+    <h2>Value Creation &amp; Resource Efficiency</h2>
+    <blockquote class="phil-q">“Business is a process to create value, substantial value constantly, by utilizing as few resources as possible. Hence, the difference between the value created and the resources utilized comes back to you as profit.”<cite>Foundational business philosophy of Skilligen™ and its solutions</cite></blockquote>
+    <div class="phil-grid">
+      <div><i>1</i><b>Value Creation</b><span>Deliver substantial, measurable and continuous value.</span><em>In ASPIRE: more productive agents, measured every month.</em></div>
+      <div><i>2</i><b>Resource Optimisation</b><span>Achieve outcomes with the minimum necessary resources.</span><em>In ASPIRE: a standard kit instead of starting from zero.</em></div>
+      <div><i>3</i><b>Efficiency</b><span>Improve the relationship between resources consumed and value generated.</span><em>In ASPIRE: lower cost and time per activated agent.</em></div>
+      <div><i>4</i><b>Profitability</b><span>Make profit the outcome of effective value creation and resource use.</span><em>In ASPIRE: revenue per active agent, not head count.</em></div>
+      <div><i>5</i><b>Sustainability</b><span>Build solutions that keep creating value and stay commercially viable.</span><em>In ASPIRE: retention, persistency and repeat business.</em></div>
+    </div>
+    <p class="phil-doc"><span>Doctrine principle</span>Maximise Value Creation. Optimise Resource Utilisation. Sustain Profitability.</p>
   </div>
 </section>
 
