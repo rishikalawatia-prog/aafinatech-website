@@ -435,7 +435,7 @@
   .form-foot button{font:inherit;font-weight:600;font-size:15px;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:13px 22px;cursor:pointer;min-height:44px}
   .form-foot button:hover{background:#d06a20}
   .form-msg{grid-column:1/-1;font-size:14px;color:var(--navy);background:var(--blue-soft);border-radius:8px;padding:10px 12px;display:none}
-    form.enq-form{grid-template-columns:1fr;padding:22px}
+  @media (max-width:700px){form.enq-form{grid-template-columns:1fr;padding:22px}}
   .ft-partner img{height:22px;width:auto;display:block;margin-bottom:6px}
   /* ===== Consultant network page ===== */
   .cn-hero .wrap{grid-template-columns:1.2fr .8fr}
@@ -760,7 +760,7 @@
       <div class="fld"><label for="b-terms">Preferred terms</label>
         <select id="b-terms" name="terms"><option value="">Not sure</option><option>FOB (you arrange shipping)</option><option>CIF (we arrange shipping)</option></select></div>
       <div class="fld full"><label for="b-cert">Certificates or labelling you need</label><input id="b-cert" name="certificates"></div>
-      <div class="fld full"><label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that Aafina may contact me about this enquiry. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
+      <div class="fld full"><label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Aafina may contact me about this enquiry. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label></div>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="started" class="started">
       <div class="form-foot"><small>Your details are used only to handle this enquiry.</small><button type="submit">Send enquiry</button></div>
@@ -784,7 +784,7 @@
         <select id="s-exp" name="exporting"><option value="">Select one</option><option>Yes</option><option>No</option></select></div>
       <div class="fld full"><label for="s-help">What would you like?</label>
         <select id="s-help" name="interest"><option>Supply through Aafina as the exporter</option><option>Help to export under my own name</option><option>Not sure yet</option></select></div>
-      <div class="fld full"><label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that Aafina may contact me about this enquiry. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
+      <div class="fld full"><label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Aafina may contact me about this enquiry. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label></div>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="started" class="started">
       <div class="form-foot"><small>Your details are used only to handle this enquiry.</small><button type="submit">Register interest</button></div>
