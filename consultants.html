@@ -435,7 +435,7 @@
   .form-foot button{font:inherit;font-weight:600;font-size:15px;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:13px 22px;cursor:pointer;min-height:44px}
   .form-foot button:hover{background:#d06a20}
   .form-msg{grid-column:1/-1;font-size:14px;color:var(--navy);background:var(--blue-soft);border-radius:8px;padding:10px 12px;display:none}
-    form.enq-form{grid-template-columns:1fr;padding:22px}
+  @media (max-width:700px){form.enq-form{grid-template-columns:1fr;padding:22px}}
   .ft-partner img{height:22px;width:auto;display:block;margin-bottom:6px}
   /* ===== Consultant network page ===== */
   .cn-hero .wrap{grid-template-columns:1.2fr .8fr}
@@ -688,7 +688,7 @@
         <div class="fld full"><label for="c-wins">Two or three notable achievements <span class="opt-l">(optional)</span></label><textarea id="c-wins" name="achievements" maxlength="1200"></textarea></div>
         <div class="fld full"><label for="c-cv">CV / profile (PDF or Word, max 5 MB)</label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx" required></div>
         <div class="fld full"><label for="c-source">How did you hear about Aafina? <span class="opt-l">(optional)</span></label><select id="c-source" name="source"><option value="">Select one</option><option>LinkedIn</option><option>Referral</option><option>Event or workshop</option><option>Aafina website</option><option>Other</option></select></div>
-        <label class="consent"><input type="checkbox" name="consent" value="yes" id="c-consent" required> I confirm the information is accurate and agree that Aafina Technologies may store my details and contact me about consulting opportunities. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" id="c-consent" required> <span>I confirm the information is accurate and agree that Aafina Technologies may store my details and contact me about consulting opportunities. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       </fieldset>
 
       <div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
